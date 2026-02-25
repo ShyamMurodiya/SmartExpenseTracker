@@ -25,7 +25,7 @@ const Login: React.FC = () => {
             login(res.data.token, res.data.user);
             navigate('/');
         } catch (err: any) {
-            setError(err.response?.data?.message || 'Authentication failed');
+            setError(err.response?.data?.message || err.message || 'Authentication failed');
         } finally {
             setLoading(false);
         }
